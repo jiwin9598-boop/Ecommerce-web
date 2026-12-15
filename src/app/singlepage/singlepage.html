@@ -1,0 +1,101 @@
+<main class="product-detail">
+  @if (product) {
+    <div class="container">
+      <a href="/Products" class="back-link" aria-label="Back to all products">
+        <span aria-hidden="true">←</span>
+        Back to products
+      </a>
+
+      <article class="detail-card">
+        <section class="detail-card__gallery" aria-label="Product image">
+          <span class="detail-card__badge">{{product.category || 'Featured product'}}</span>
+          <img [src]="product.image" [alt]="product.title">
+        </section>
+
+        <section class="detail-card__content">
+          <p class="detail-card__eyebrow">{{product.category}}</p>
+          <h1>{{product.title}}</h1>
+          <p class="detail-card__description">{{product.description}}</p>
+
+          <div class="detail-card__purchase">
+            <div>
+              <span class="detail-card__label">Price</span>
+              <strong class="detail-card__price">${{product.price}}</strong>
+            </div>
+            <button class="detail-card__button" type="button" (click)="openCheckout()">
+              Buy Now
+            </button>
+          </div>
+
+          <ul class="detail-card__features" aria-label="Product highlights">
+            <li>
+              <span aria-hidden="true">✓</span>
+              Quality guaranteed
+            </li>
+            <li>
+              <span aria-hidden="true">✓</span>
+              Secure checkout
+            </li>
+            <li>
+              <span aria-hidden="true">✓</span>
+              Easy returns
+            </li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  } @else {
+    <div class="container">
+      <div class="loading-state" role="status">
+        <span class="loading-state__spinner" aria-hidden="true"></span>
+        Loading product...
+      </div>
+    </div>
+  }
+</main>
+
+<dialog
+  #checkoutModal
+  class="checkout-modal"
+  aria-labelledby="checkout-title"
+  (click)="closeOnBackdrop($event)"
+>
+  @if (product) {
+    <div class="checkout-modal__panel" role="document">
+      <button class="checkout-modal__close" type="button" aria-label="Close" (click)="closeCheckout()">
+        ×
+      </button>
+
+      <p class="checkout-modal__eyebrow">Secure checkout</p>
+      <h2 id="checkout-title">Complete your order</h2>
+
+      <div class="checkout-modal__product">
+        <div class="checkout-modal__image">
+          <img [src]="product.image" [alt]="product.title">
+        </div>
+        <div class="checkout-modal__details">
+          <strong>{{product.title}}</strong>
+          <span>${{product.price}}</span>
+        </div>
+      </div>
+
+      <div class="checkout-modal__quantity">
+        <span>Quantity</span>
+        <div class="quantity-control" aria-label="Product quantity">
+          <button type="button" aria-label="Decrease quantity" (click)="changeQuantity(-1)">−</button>
+          <strong>{{quantity}}</strong>
+          <button type="button" aria-label="Increase quantity" (click)="changeQuantity(1)">+</button>
+        </div>
+      </div>
+
+      <div class="checkout-modal__total">
+        <span>Total</span>
+        <strong>${{getCheckoutTotal() | number:'1.2-2'}}</strong>
+      </div>
+
+      <button class="checkout-modal__submit" type="button" (click)="closeCheckout()">
+        Continue to payment
+      </button>
+    </div>
+  }
+</dialog>

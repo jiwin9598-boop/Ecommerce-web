@@ -1,0 +1,79 @@
+
+<header class="hero py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h1 class="mb-3">Shop online. We handle the rest.</h1>
+        <p class="lead mb-4">Parcel is an online store where you can browse products, place an order in minutes and get it delivered to your door.</p>
+        <a routerLink="Products" class="btn btn-forest btn-lg rounded-pill px-4 me-2">Browse products</a>
+        <a routerLink="Service" class="btn btn-outline-dark btn-lg rounded-pill px-4">Our services</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="step"><div class="ico">🛍️</div><div><strong>Pick what you like</strong><div class="small text-muted">Browse our products in one place.</div></div></div>
+        <div class="step"><div class="ico">💳</div><div><strong>Pay securely</strong><div class="small text-muted">UPI, cards or cash on delivery.</div></div></div>
+        <div class="step"><div class="ico">🚚</div><div><strong>Get it delivered</strong><div class="small text-muted">Track your order until it arrives.</div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="py-5" aria-label="Highlights">
+  <div class="container">
+    <div id="homeCarousel" class="carousel slide home-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active slide-1">
+          <div class="slide-content">
+            <div class="slide-emoji" aria-hidden="true">🛍️</div>
+            <div>
+              <h2 class="fw-bold">New products every week</h2>
+              <p class="mb-3">Fresh arrivals in fashion, electronics and more.</p>
+              <a routerLink="products" class="btn btn-dark rounded-pill px-4">Shop now</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item slide-2">
+          <div class="slide-content">
+            <div class="slide-emoji" aria-hidden="true">🚚</div>
+            <div>
+              <h2 class="fw-bold">Delivered to your door</h2>
+              <p class="mb-3">Fast delivery with order tracking, all the way to you.</p>
+              <a href="services.html" class="btn btn-light rounded-pill px-4">Our services</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item slide-3">
+          <div class="slide-content">
+            <div class="slide-emoji" aria-hidden="true">↩️</div>
+            <div>
+              <h2 class="fw-bold">Easy 7-day returns</h2>
+              <p class="mb-3">Not happy with your order? Send it back, no fuss.</p>
+              <a routerLink="About us" class="btn btn-dark rounded-pill px-4">About us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="py-5">
+  <div class="container text-center py-lg-3">
+    <h2 class="fw-bold mb-3">Ready to start?</h2>
+    <p class="text-muted mb-4">See what we offer, or go straight to the products.</p>
+    <a routerLink="Service" class="btn btn-outline-dark rounded-pill px-4 me-2">View services</a>
+    <a routerLink="About us" class="btn btn-outline-dark rounded-pill px-4">About us</a>
+  </div>
+</main>
